@@ -31,9 +31,9 @@ public class CryptoUtils {
 
             return byteArrayToHex(hmacSHA256.doFinal(data.getBytes(StandardCharsets.UTF_8.name())));
         } catch (NoSuchAlgorithmException e) {
-            throw new CryptoException("Отсутствует алгоритм шифрования HMAC-SHA-256: %s", e.getMessage());
+            throw new CryptoException("Отсутствует алгоритм шифрования HMAC-SHA-256: %s", e, e.getMessage());
         } catch (UnsupportedEncodingException | InvalidKeyException e) {
-            throw new CryptoException("Проблемы шифрования последовательности %s алгоритмом HMAC-SHA-256: %s", data, e.getMessage());
+            throw new CryptoException("Проблемы шифрования последовательности %s алгоритмом HMAC-SHA-256: %s", e, data, e.getMessage());
         }
     }
 

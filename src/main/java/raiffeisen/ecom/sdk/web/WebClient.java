@@ -34,7 +34,7 @@ public class WebClient {
             try (Reader in = new BufferedReader(
                     new InputStreamReader(httpConnection.getResponseCode() == HttpURLConnection.HTTP_OK
                             ? httpConnection.getInputStream()
-                            : httpConnection.getErrorStream(), StandardCharsets.UTF_8.name()))
+                            : httpConnection.getErrorStream(), StandardCharsets.UTF_8))
             ) {
                 StringBuilder responseBuilder = new StringBuilder();
                 for (int character; (character = in.read()) >= 0; )
@@ -42,7 +42,7 @@ public class WebClient {
                 return responseBuilder.toString();
             }
         } catch (IOException e) {
-            throw new RequestException("Ошибка при отправки запроса по URL %s",
+            throw new RequestException("Ошибка при отправки запроса по URL %s", e,
                     queryDescription.getMethodRequest(),
                     queryDescription.getUrlRequest()
             );

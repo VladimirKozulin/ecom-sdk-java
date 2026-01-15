@@ -4,4 +4,8 @@ public class RequestException extends Exception {
     public RequestException(String message, Object... objects) {
         super(String.format(message, objects));
     }
+
+    public RequestException(String message, Throwable cause, Object... objects) {
+        super(String.format(message, objects), cause);
+    }
 }

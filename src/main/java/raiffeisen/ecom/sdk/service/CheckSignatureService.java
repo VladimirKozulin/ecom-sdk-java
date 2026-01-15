@@ -77,7 +77,6 @@ public class CheckSignatureService {
     private String fieldToString(OffsetDateTime value) {
         if (value == null)
             return "";
-        System.out.println(value.format(dateTimeFormatter)+value.toZonedDateTime());
         return value.toString();
     }
 }

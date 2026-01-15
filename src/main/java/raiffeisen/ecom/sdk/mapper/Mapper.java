@@ -34,7 +34,7 @@ public class Mapper {
         try {
             return objectMapper.readValue(json, responseDataClass);
         } catch (JsonProcessingException e) {
-            throw new MappingException("При маппинге ответа произошла ошибка: %s\n%s", e.getMessage(), json);
+            throw new MappingException("При маппинге ответа произошла ошибка: %s\n%s", e, e.getMessage(), json);
         }
     }
 
@@ -42,7 +42,7 @@ public class Mapper {
         try {
             return objectMapper.writeValueAsString(requestBody);
         } catch (JsonProcessingException e) {
-            throw new MappingException("При преобразование объекта %s в JSON произошла ошибка: %s", requestBody.getClass().getName(), e.getMessage());
+            throw new MappingException("При преобразование объекта %s в JSON произошла ошибка: %s", e, requestBody.getClass().getName(), e.getMessage());
         }
     }
 }
